@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demystifying JavaScript Closures - Tech Blog</title>
+    <!-- Google Fonts untuk font serif yang nyaman dibaca dan sans-serif modern -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Progress bar membaca di bagian paling atas -->
+    <div id="progress-bar"></div>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Tech<span>Blog</span></a>
+            <a href="#" class="back-btn">← Back to Articles</a>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <article class="blog-post">
+            <!-- Header Artikel -->
+            <header class="post-header">
+                <span class="category">JavaScript</span>
+                <h1>Demystifying JavaScript Closures: A Practical Guide</h1>
+                <p class="excerpt">Understanding closures is one of the most important milestones in a JavaScript developer's journey. Let's break it down simply with practical, real-world examples.</p>
+                
+                <div class="post-meta">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Author Profile" class="author-avatar">
+                    <div class="meta-text">
+                        <span class="author-name">Sarah Jenkins</span>
+                        <span class="publish-date">Published on July 14, 2026 • 5 min read</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Gambar Utama / Hero Image -->
+            <div class="post-hero">
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&auto=format&fit=crop&q=80" alt="Coding on laptop screen">
+            </div>
+
+            <!-- Konten Artikel -->
+            <div class="post-content">
+                <p>Have you ever wondered how JavaScript functions manage to remember variables from their outer scope even after that outer function has finished executing? This powerful behavior is known as a <strong>closure</strong>.</p>
+
+                <p>Closures are not a special feature you have to enable. They are a fundamental part of how JavaScript handles scope. In fact, you've probably been using them without even realizing it.</p>
+
+                <h2>What is a Closure?</h2>
+                <p>A closure is the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment). In other words, a closure gives an inner function access to the outer function’s scope even after the outer function has returned.</p>
+
+                <blockquote>
+                    "A closure is a function that remembers its outer variables even after the outer function has executed."
+                </blockquote>
+
+                <h2>A Practical Example</h2>
+                <p>Let's look at a simple, practical example to see how this works in action. Imagine we want to build a counter utility:</p>
+
+                <pre><code>function createCounter() {
+    let count = 0;
+    return function() {
+        count++;
+        return count;
+    };
+}
+
+const counter = createCounter();
+console.log(counter()); // Output: 1
+console.log(counter()); // Output: 2</code></pre>
+
+                <p>In the code above, <code>createCounter</code> returns an anonymous inner function. Even though <code>createCounter</code> finished executing when we assigned it to <code>counter</code>, the inner function still maintains access to the <code>count</code> variable inside its parent scope. This is a closure in action!</p>
+
+                <h2>Why Use Closures?</h2>
+                <p>Closures are incredibly useful for several reasons in modern software development:</p>
+                <ul>
+                    <li><strong>Data Privacy:</strong> They allow you to create private variables that cannot be accessed or modified from the outside world directly.</li>
+                    <li><strong>State Preservation:</strong> They help functions remember state across multiple executions without polluting the global namespace.</li>
+                    <li><strong>Currying and Partial Application:</strong> Allowing functions to be customized and reused dynamically.</li>
+                </ul>
+            </div>
+
+            <!-- Bagian Tags -->
+            <div class="post-tags">
+                <span>Tags:</span>
+                <a href="#" class="tag">#javascript</a>
+                <a href="#" class="tag">#webdev</a>
+                <a href="#" class="tag">#programming</a>
+            </div>
+
+            <!-- Author Bio Section -->
+            <hr class="divider">
+            <footer class="author-bio">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Sarah Jenkins" class="bio-avatar">
+                <div class="bio-text">
+                    <h3>About Sarah Jenkins</h3>
+                    <p>Sarah is a senior frontend engineer and technical writer who loves explaining complex JavaScript and CSS concepts in plain, accessible language.</p>
+                </div>
+            </footer>
+        </article>
+    </main>
+
+    <!-- Tombol Back to Top -->
+    <button id="back-to-top" title="Go to top">↑</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
